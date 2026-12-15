@@ -69,7 +69,10 @@ Not built in. It commits straight to the current branch. Several people find thi
 
 **Can I keep the review out of the run?**
 
-Yes. Some people do not want it there, because an agent reviewing the code it just wrote is biased toward its own solution. Running [code-review](https://aihero.dev/skills-code-review) in a fresh session against a fixed point is a valid alternative. In parallel mode the two axes run in separate subagents. A serial review shares one context and discloses that limitation.
+Yes. Some people do not want it there, because an agent reviewing the code it just wrote is biased toward its own solution. Running [code-review](https://aihero.dev/skills-code-review) in a fresh session against a fixed point is a valid alternative.
+
+- In parallel mode, separate subagents review the two axes.
+- In serial mode, one agent reviews both axes and discloses the shared context.
 
 **One ticket burned 150k tokens. Am I using it wrong?**
 

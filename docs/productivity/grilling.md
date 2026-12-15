@@ -30,7 +30,7 @@ Inside a round, every question has a fixed format: numbered and titled behind a 
 
 The other half of the design is the split between facts and decisions. Facts are the skill's own job. When a question depends on the [environment](https://www.aihero.dev/ai-coding-dictionary/environment), the agent checks the facts first.
 
-- When delegation is available and permitted, a [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent) checks in a fresh context.
+- When delegation is available and permitted, a [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent) checks in a fresh [context](https://www.aihero.dev/ai-coding-dictionary/context).
 - Otherwise the interviewing agent checks files or tools directly.
 
 Decisions are yours, and the agent must wait for them. An agent running `grilling` that answers its own decisions has broken the skill. The session ends when the frontier is empty. The agent then waits for you to confirm a shared understanding before it acts on what you agreed.
