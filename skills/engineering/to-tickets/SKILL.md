@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.
 
-Load the `workflow-authorization` skill if available, and follow any workflow authorization rules in the active instructions. Check them before publishing the breakdown.
+If `workflow-authorization` is available, call the Skill tool with "workflow-authorization". Always follow the workflow authorization rules in the active instructions. Check them before publishing the breakdown.
 
 The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
 
@@ -85,9 +85,9 @@ Do NOT close or modify any parent issue.
 
 <issue-template>
 
-## Parent
+## Parent (optional)
 
-A reference to the parent issue on the tracker (if the source was an existing issue, otherwise omit this section).
+The parent issue's title followed by its reference on the tracker.
 
 ## What to build
 
