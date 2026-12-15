@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 You have been provided a spec. This spec should have tickets associated with it, describing how to implement the spec.
 
-Load the `workflow-authorization` skill if available, and follow any workflow authorization rules in the active instructions. Apply them before starting implementation, opening or editing a PR, posting comments, marking a PR ready, resolving tickets or cleaning up worktrees. Pass the relevant instructions to implementer and merger subagents.
+If `workflow-authorization` is available, call the Skill tool with "workflow-authorization". Always follow the workflow authorization rules in the active instructions. Apply them before starting implementation, opening or editing a PR, posting comments, marking a PR ready, resolving tickets or cleaning up worktrees. Pass the relevant instructions to each subagent.
 
 The issue tracker should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
 
@@ -14,7 +14,7 @@ The goal is the entire spec implemented on a single **integration branch**, with
 
 The tickets are not a list of steps. They are a **task graph** with blocking relationships between them. This means there is always a **frontier** of tickets which are ready to be grabbed.
 
-Delegate ticket work, including debugging, to implementers started with a fresh context window. Keep small integration fixes local when delegation adds no value. If delegation is unavailable or disallowed, perform the implementer, merger and review steps yourself in sequence, using isolated worktrees. In that mode, skip subagent launches throughout.
+Start every subagent with a fresh context window. Delegate ticket work, including debugging, to implementers. Keep small integration fixes local when delegation adds no value. If delegation is unavailable or disallowed, perform the implementer, merger and review steps yourself in sequence, using isolated worktrees. In that mode, skip subagent launches throughout.
 
 Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
 

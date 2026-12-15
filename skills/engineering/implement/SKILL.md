@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 Implement the work described by the user in the spec or tickets.
 
-Load the `workflow-authorization` skill if available, and follow any workflow authorization rules in the active instructions. Apply them when starting implementation and when handing off the reviewed work.
+If `workflow-authorization` is available, call the Skill tool with "workflow-authorization". Always follow the workflow authorization rules in the active instructions. Apply them when starting implementation and when handing off the reviewed work.
 
 If the user passes a ticket reference, fetch it (and its spec, if any) from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
 
