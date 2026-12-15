@@ -14,7 +14,10 @@ The goal is the entire spec implemented on a single **integration branch**, with
 
 The tickets are not a list of steps. They are a **task graph** with blocking relationships between them. This means there is always a **frontier** of tickets which are ready to be grabbed.
 
-Start every subagent with a fresh context window. Delegate ticket work, including debugging, to implementers. Keep small integration fixes local when delegation adds no value. If delegation is unavailable or disallowed, perform the implementer, merger and review steps yourself in sequence, using isolated worktrees. In that mode, skip subagent launches throughout.
+Choose the execution mode before starting the steps below.
+
+- **Parallel mode** applies when delegation is available and permitted. Start every subagent with a fresh context window. Delegate ticket work, including debugging, to implementers. Keep small integration fixes local when delegation adds no value.
+- **Serial mode** applies when delegation is unavailable or disallowed. Launch no subagents, including in skills you call. Perform exploration, implementation, merges, review and fixes yourself in sequence, using isolated worktrees. Follow the same task graph and authorization rules.
 
 Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
 
@@ -37,7 +40,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
 
-7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**.
+7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Pass along the execution mode. In parallel mode, assign the fixes to one fresh **implementer subagent**. In serial mode, make the fixes yourself.
 
 8. If a draft PR exists, update its body, preserving closing references. Post the review reports as comments only when authorized. Otherwise, return the reports to the user. Mark the PR ready when permitted. If there is no PR, resolve tickets according to the tracker and report the integration branch. Follow the discovered rules for further delivery actions.
 
