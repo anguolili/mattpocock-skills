@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 You have been provided a spec. This spec should have tickets associated with it, describing how to implement the spec.
 
-Load the `workflow-authorization` skill if available, and follow any workflow authorization rules in the active instructions. Apply them before starting implementation, opening or marking a PR ready, or resolving tickets. Pass the relevant instructions to implementer and merger subagents.
+Load the `workflow-authorization` skill if available, and follow any workflow authorization rules in the active instructions. Apply them before starting implementation, opening or editing a PR, posting comments, marking a PR ready, resolving tickets or cleaning up worktrees. Pass the relevant instructions to implementer and merger subagents.
 
 The issue tracker should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
 
@@ -14,7 +14,7 @@ The goal is the entire spec implemented on a single **integration branch**, with
 
 The tickets are not a list of steps. They are a **task graph** with blocking relationships between them. This means there is always a **frontier** of tickets which are ready to be grabbed.
 
-Start every subagent with a fresh context window.
+Delegate ticket work, including debugging, to implementers started with a fresh context window. Keep small integration fixes local when delegation adds no value. If delegation is unavailable or disallowed, perform the implementer, merger and review steps yourself in sequence, using isolated worktrees. In that mode, skip subagent launches throughout.
 
 Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
 
@@ -29,7 +29,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 3. Create the integration branch. If the issue tracker closes work through PRs, or the user asks for one, open a draft PR after the first merge in step 5 (a branch with no commits ahead of main can't open one), marked as closing the spec and tickets.
 
 4. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer subagent:
-   - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
+   - starts from the integration branch in a new worktree, leaving existing worktrees untouched;
    - calls the Skill tool with `tdd` to build the ticket;
    - merges the integration branch tip into its own branch before reporting done
 
@@ -39,6 +39,6 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**.
 
-8. If a draft PR exists, mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch. Follow the discovered rules for further delivery actions.
+8. If a draft PR exists, update its body, preserving closing references. Post the review reports as comments only when authorized. Otherwise, return the reports to the user. Mark the PR ready when permitted. If there is no PR, resolve tickets according to the tracker and report the integration branch. Follow the discovered rules for further delivery actions.
 
-9. Clean up all **implementer subagent** worktrees.
+9. Clean up only the worktrees covered by the applicable cleanup authorization. Report any retained worktrees.
